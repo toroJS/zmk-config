@@ -100,4 +100,4 @@ hold: RET→NUM · @→FUN · ?→UMLAUT · SPC→NAV
               ╰────────────────────╯ ╰────────────────────╯
 ```
 ## Reverse-map (US char → binding under de nodeadkeys)
-```y->Z   z->Y    "->AT   #->BSLH   &->CARET   '->PIPE   (->STAR   )->LPAR*->LS(RBKT)   +->RBKT   -->FSLH   /->AMPS   :->GT   ;->LT   =->LS(N0)?->UNDER   @->RA(Q)   [->RA(N8)   \->RA(MINUS)   ]->RA(N9)   ^->GRAVE_->LS(FSLH)   `->PLUS   {->RA(N7)   |->RA(INT1)   }->RA(N0)   ~->RA(RBKT)<->INT1   >->LS(INT1)ä->SQT   ö->SEMI   ü->LBKT   ß->MINUS   Ä->LS(SQT)   Ö->LS(SEMI)   Ü->LS(LBKT)   €->RA(E)```
+```y->Z   z->Y    "->AT   #->BSLH   &->CARET   '->PIPE   (->STAR   )->LPAR*->LS(RBKT)   +->RBKT   -->FSLH   /->AMPS   :->GT   ;->LT   =->LS(N0)?->UNDER   @->RA(Q)   [->RA(N8)   \->RA(MINUS)   ]->RA(N9)   ^->GRAVE_->LS(FSLH)   `->PLUS   {->RA(N7)   |->RA(NUHS)   }->RA(N0)   ~->RA(RBKT)<->NUHS   >->LS(NUHS)ä->SQT   ö->SEMI   ü->LBKT   ß->MINUS   Ä->LS(SQT)   Ö->LS(SEMI)   Ü->LS(LBKT)   €->RA(E)```
