@@ -10,8 +10,8 @@ y/z), digits, modifiers, arrows, F-keys, media and bluetooth are unchanged.
 ╭────────────────────────────────────╮                         ╭────────────────────────────────────╮
 │ ESC    Q     W     E     R     T   │                         │  Y     U     I     O     P    BSPC │
 │ TAB    A     S     D     F     G   ╰───────────╮ ╭───────────╯  H     J     K     L     ;     '   │
-│ GUI    Z     X     C     V     B     [     !   │ │  |     ]     N     M     ,     .     /     =   │
-╰─────────────────╮ CTRL  ALT   SHFT  RET    @   │ │  ?    SPC   ALT   CTRL  MUTE ╭─────────────────╯
+│ CTRL   Z     X     C     V     B     [     !   │ │  |     ]     N     M     ,     .     /     =   │
+╰─────────────────╮ GUI   ALT   SHFT  RET    @   │ │  ?    SPC   ALT   CTRL  MUTE ╭─────────────────╯
                   ╰──────────────────────────────╯ ╰──────────────────────────────╯
 hold: RET→NUM · @→FUN · ?→UMLAUT · SPC→NAV
 ```
