@@ -12,8 +12,8 @@
  *   y->Z  z->Y   "->AT  #->BSLH  &->CARET  '->PIPE  (->STAR  )->LPAR
  *   *->LS(RBKT)  +->RBKT  -->FSLH  /->AMPS  :->GT  ;->LT  =->LS(N0)
  *   ?->UNDER  @->RA(Q)  [->RA(N8)  \->RA(MINUS)  ]->RA(N9)  ^->GRAVE
- *   _->LS(FSLH)  `->PLUS  {->RA(N7)  |->RA(NUHS)  }->RA(N0)  ~->RA(RBKT)
- *   <->NUHS  >->LS(NUHS)
+ *   _->LS(FSLH)  `->PLUS  {->RA(N7)  |->RA(NUBS)  }->RA(N0)  ~->RA(RBKT)
+ *   <->NUBS  >->LS(NUBS)
  *   ä->SQT  ö->SEMI  ü->LBKT  ß->MINUS  Ä->LS(SQT)  Ö->LS(SEMI)  Ü->LS(LBKT)  €->RA(E)
  */
 
@@ -191,7 +191,7 @@
             bindings = <
    &kp ESC   &kp Q   &kp W     &kp E     &kp R      &kp T         &kp Z      &kp U       &kp I    &kp O     &kp P  &kp BACKSPACE
    &kp TAB   &kp A   &kp S     &kp D     &kp F      &kp G         &kp H      &kp J       &kp K    &kp L  &kp LT        &kp PIPE
- &kp LCTRL   &kp Y   &kp X     &kp C     &kp V      &kp B  &kp RA(N8)  &kp EXCL      &kp RA(NUHS)  &kp RA(N9)     &kp N      &kp M   &kp COMMA  &kp DOT  &kp AMPS      &kp LS(N0)
+ &kp LCTRL   &kp Y   &kp X     &kp C     &kp V      &kp B  &kp RA(N8)  &kp EXCL      &kp RA(NUBS)  &kp RA(N9)     &kp N      &kp M   &kp COMMA  &kp DOT  &kp AMPS      &kp LS(N0)
                             &kp LGUI  &kp LALT  &kp LSHFT         &lt 2 RET         &lt 3 RA(Q)  &lt 4 UNDER        &lt 1 SPACE  &kp RALT  &kp RCTRL  &kp C_MUTE
             >;
 
@@ -228,8 +228,8 @@
             */
             bindings = <
  &kp RA(N9) &kp EXCL  &kp RA(Q)  &kp BSLH  &kp DLLR  &kp PRCNT                                   &kp LS(RBKT)  &kp N7  &kp N8  &kp N9  &kp LS(N0)    &kp DOT
- &kp RA(N8) &kp CARET &kp GRAVE   &kp STAR  &kp LPAR   &kp RA(NUHS)                                &kp RBKT     &kp N4  &kp N5  &kp N6   &kp LT  &kp GT
-   &trans  &kp RA(RBKT) &kp PLUS  &kp NUHS  &kp LS(NUHS)  &kp LS(FSLH)  &kp RA(N7)  &kp AT  &trans  &kp RA(N0)  &kp FSLH     &kp N1  &kp N2  &kp N3   &kp AMPS   &kp RA(MINUS)
+ &kp RA(N8) &kp CARET &kp GRAVE   &kp STAR  &kp LPAR   &kp RA(NUBS)                                &kp RBKT     &kp N4  &kp N5  &kp N6   &kp LT  &kp GT
+   &trans  &kp RA(RBKT) &kp PLUS  &kp NUBS  &kp LS(NUBS)  &kp LS(FSLH)  &kp RA(N7)  &kp AT  &trans  &kp RA(N0)  &kp FSLH     &kp N1  &kp N2  &kp N3   &kp AMPS   &kp RA(MINUS)
                                    &trans    &trans     &trans  &trans  &trans  &trans  &trans     &kp N0  &kp COMMA  &trans
             >;
         };
