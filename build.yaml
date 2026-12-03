@@ -17,3 +17,7 @@ include:
     shield: kyria_rev2_left
   - board: nice_nano//zmk
     shield: kyria_rev2_right
+  # Wipes stored BT bonds / split pairing. Must match the board above,
+  # otherwise it may clear the wrong flash area and do nothing.
+  - board: nice_nano//zmk
+    shield: settings_reset
