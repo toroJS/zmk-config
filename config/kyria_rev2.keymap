@@ -26,6 +26,8 @@
 #define NUM    2
 #define FUN    3
 #define UMLAUT 4
+#define MAC    5   /* macOS overlay on BASE — toggle with FUN + Esc */
+#define MNUM   6   /* macOS version of NUM */
 #define PREV_WORD LC(LEFT)
 #define NEXT_WORD LC(RIGHT)
 #define BEG_DOC   LC(HOME)
@@ -43,10 +45,21 @@
     combos {
         compatible = "zmk,combos";
 
+        /* Combos that emit AltGr / dead-key symbols exist twice: a Linux/Windows
+           version (BASE..UMLAUT) and a macOS version (MAC, MNUM). ZMK picks by
+           the highest active layer, and MAC sits above BASE..UMLAUT. */
         combo_grave {
             timeout-ms = <50>;
             key-positions = <0 13>;
             bindings = <&kp PLUS>;
+            layers = <BASE NAV NUM FUN UMLAUT>;
+        };
+
+        combo_grave_mac {
+            timeout-ms = <50>;
+            key-positions = <0 13>;
+            bindings = <&mac_grave>;
+            layers = <MAC MNUM>;
         };
 
         combo_exclamation {
@@ -59,6 +72,14 @@
             timeout-ms = <50>;
             key-positions = <2 14>;
             bindings = <&kp RA(Q)>;
+            layers = <BASE NAV NUM FUN UMLAUT>;
+        };
+
+        combo_at_mac {
+            timeout-ms = <50>;
+            key-positions = <2 14>;
+            bindings = <&kp LA(L)>;
+            layers = <MAC MNUM>;
         };
 
         combo_hash {
@@ -83,6 +104,14 @@
             timeout-ms = <50>;
             key-positions = <6 18>;
             bindings = <&kp GRAVE>;
+            layers = <BASE NAV NUM FUN UMLAUT>;
+        };
+
+        combo_caret_mac {
+            timeout-ms = <50>;
+            key-positions = <6 18>;
+            bindings = <&mac_caret>;
+            layers = <MAC MNUM>;
         };
 
         combo_ampersand {
@@ -119,6 +148,14 @@
             timeout-ms = <50>;
             key-positions = <12 24>;
             bindings = <&kp RA(RBKT)>;
+            layers = <BASE NAV NUM FUN UMLAUT>;
+        };
+
+        combo_tilde_mac {
+            timeout-ms = <50>;
+            key-positions = <12 24>;
+            bindings = <&mac_tilde>;
+            layers = <MAC MNUM>;
         };
 
         combo_plus {
@@ -163,6 +200,28 @@
             timeout-ms = <50>;
             key-positions = <45 46>;
             bindings = <&bt BT_NXT>;
+        };
+    };
+};
+
+/* macOS German layout: ~ ^ ` are dead keys, so send the key + Space to get
+   the bare character immediately (like Linux "nodeadkeys"). */
+/ {
+    macros {
+        mac_tilde: mac_tilde {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LA(N) &kp SPACE>;
+        };
+        mac_caret: mac_caret {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp GRAVE &kp SPACE>;
+        };
+        mac_grave: mac_grave {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp PLUS &kp SPACE>;
         };
     };
 };
@@ -245,15 +304,15 @@
         fun_layer {
             /*
             ╭────────────────────────────────────╮                         ╭────────────────────────────────────╮
-            │ ···   F21   F22   F23   F24   ScLk │                         │ Vol+   F7    F8    F9   F12   Prev │
+            │ Mac   F21   F22   F23   F24   ScLk │                         │ Vol+   F7    F8    F9   F12   Prev │
             │ ···   F17   F18   F19   F20   PrSc ╰───────────╮ ╭───────────╯ Vol-   F4    F5    F6   F11   Play │
             │ ···   F13   F14   F15   F16   Ins   ···   ···  │ │ ···   ···   Mute   F1    F2    F3   F10   Next │
             ╰─────────────────╮ ···   ···   ···   ···   ···  │ │ ···   ···   ···   ···   ···  ╭─────────────────╯
                               ╰──────────────────────────────╯ ╰──────────────────────────────╯
-            ··· transparent
+            ··· transparent · Mac = toggle macOS mode (MAC layer)
             */
             bindings = <
- &trans  &kp F21  &kp F22  &kp F23  &kp F24   &kp SLCK                                  &kp C_VOL_UP  &kp F7  &kp F8  &kp F9  &kp F12        &kp C_PREV
+ &tog MAC  &kp F21  &kp F22  &kp F23  &kp F24   &kp SLCK                                  &kp C_VOL_UP  &kp F7  &kp F8  &kp F9  &kp F12        &kp C_PREV
  &trans  &kp F17  &kp F18  &kp F19  &kp F20  &kp PSCRN                                  &kp C_VOL_DN  &kp F4  &kp F5  &kp F6  &kp F11  &kp C_PLAY_PAUSE
  &trans  &kp F13  &kp F14  &kp F15  &kp F16    &kp INS  &trans  &trans  &trans  &trans    &kp C_MUTE  &kp F1  &kp F2  &kp F3  &kp F10        &kp C_NEXT
                             &trans   &trans     &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans
@@ -275,6 +334,34 @@
  &trans   &kp SQT      &kp SEMI      &kp LBKT      &kp MINUS  &trans                                     &trans   &trans   &trans   &trans   &trans   &trans
  &trans   &trans       &trans        &trans        &trans     &trans  &trans  &trans  &trans  &trans  &trans  &trans   &trans   &trans   &trans   &trans
                             &trans      &trans      &trans      &trans      &trans  &trans  &trans        &trans   &trans   &trans
+            >;
+        };
+
+        mac_layer {
+            /*
+            macOS overlay on BASE (German Mac layout uses Option, not AltGr).
+            Only the differing keys are set; everything else falls through.
+              [ -> ⌥5   | -> ⌥7   ] -> ⌥6   @ -> ⌥L   RET hold -> MNUM
+            Toggle: FUN + Esc. Resets to off when the keyboard restarts.
+            */
+            bindings = <
+ &trans  &trans  &trans  &trans  &trans  &trans                                            &trans  &trans  &trans  &trans  &trans  &trans
+ &trans  &trans  &trans  &trans  &trans  &trans                                            &trans  &trans  &trans  &trans  &trans  &trans
+ &trans  &trans  &trans  &trans  &trans  &trans  &kp LA(N5)  &trans      &kp LA(N7)  &kp LA(N6)  &trans  &trans  &trans  &trans  &trans  &trans
+                         &trans  &trans  &trans  &lt MNUM RET  &lt FUN LA(L)      &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        mac_num_layer {
+            /*
+            macOS version of NUM (same legends as NUM).
+              ] ⌥6  @ ⌥L  [ ⌥5  | ⌥7  { ⌥8  } ⌥9  \ ⌥⇧7  ~ ^ ` via dead key + Space
+            */
+            bindings = <
+ &kp LA(N6) &kp EXCL  &kp LA(L)   &kp BSLH  &kp DLLR      &kp PRCNT                                   &kp LS(RBKT)  &kp N7  &kp N8  &kp N9  &kp LS(N0)  &kp DOT
+ &kp LA(N5) &kp CARET &mac_caret  &kp STAR  &kp LPAR      &kp LA(N7)                                  &kp RBKT      &kp N4  &kp N5  &kp N6  &kp LT      &kp GT
+   &trans   &mac_tilde &mac_grave &kp NUBS  &kp LS(NUBS)  &kp LS(FSLH)  &kp LA(N8)  &kp AT  &trans  &kp LA(N9)  &kp FSLH  &kp N1  &kp N2  &kp N3  &kp AMPS  &kp LA(LS(N7))
+                                  &trans    &trans        &trans  &trans  &trans  &trans  &trans     &kp N0  &kp COMMA  &trans
             >;
         };
     };

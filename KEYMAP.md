@@ -38,12 +38,12 @@ hold: RET→NUM · @→FUN · ?→UMLAUT · SPC→NAV
 ### FUN (3) — F-keys + media
 ```
 ╭────────────────────────────────────╮                         ╭────────────────────────────────────╮
-│ ···   F21   F22   F23   F24   ScLk │                         │ Vol+   F7    F8    F9   F12   Prev │
+│ Mac   F21   F22   F23   F24   ScLk │                         │ Vol+   F7    F8    F9   F12   Prev │
 │ ···   F17   F18   F19   F20   PrSc ╰───────────╮ ╭───────────╯ Vol-   F4    F5    F6   F11   Play │
 │ ···   F13   F14   F15   F16   Ins   ···   ···  │ │ ···   ···   Mute   F1    F2    F3   F10   Next │
 ╰─────────────────╮ ···   ···   ···   ···   ···  │ │ ···   ···   ···   ···   ···  ╭─────────────────╯
                   ╰──────────────────────────────╯ ╰──────────────────────────────╯
-··· transparent
+··· transparent · Mac = toggle macOS mode (see below)
 ```
 ### UMLAUT (4) — umlauts
 ```
@@ -55,6 +55,19 @@ hold: RET→NUM · @→FUN · ?→UMLAUT · SPC→NAV
                   ╰──────────────────────────────╯ ╰──────────────────────────────╯
 ··· transparent · hold ? (right thumb)
 ```
+### macOS mode — MAC (5) + MNUM (6)
+The German **Mac** layout puts the AltGr symbols on Option instead, and makes
+`~ ^ `` ` dead keys. macOS mode fixes that without changing any legends: the
+diagrams above stay correct.
+
+- Toggle with **hold @ + Esc** (FUN layer, top-left). It is off after every
+  restart/power-cycle of the keyboard, so turn it on again when needed.
+- MAC overlays BASE: `[` ⌥5 · `|` ⌥7 · `]` ⌥6 · `@` ⌥L, and holding RET opens MNUM.
+- MNUM is NUM with `] [ @ | { } \` on Option (`\` = ⌥⇧7), and `~ ^ `` ` sent as
+  dead key + Space so they appear immediately.
+- The `` ` `` `@` `^` `~` combos have macOS twins that only fire in macOS mode.
+- macOS also needs the keyboard type set to **ISO** (System Settings → Keyboard
+  → Change Keyboard Type), otherwise `< >` and `^ °` are swapped.
 ## Hold-taps (thumb cluster)
 | key | tap | hold (layer) |
 |-----|-----|--------------|
