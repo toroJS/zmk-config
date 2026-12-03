@@ -62,7 +62,7 @@ hold: RET→NUM · @→FUN · ?→UMLAUT · SPC→NAV
 | 44 | @ | FUN (3) |
 | 45 | ? | UMLAUT (4) |
 | 46 | SPACE | NAV (1) |
-## Combos (50 ms timeout)
+## Combos (50 ms timeout unless noted)
 ### Symbols
 | combo | keys | types |
 |-------|------|-------|
@@ -87,6 +87,7 @@ hold: RET→NUM · @→FUN · ?→UMLAUT · SPC→NAV
 | combo | keys | action |
 |-------|------|--------|
 | combo_clear_bt | 30 + 31 | BT clear profile |
+| combo_clear_all_bt | 30 + 31 + 32 + 33 | BT clear **all** profiles (80 ms timeout) |
 | combo_bt_prev | 43 + 44 | BT previous profile |
 | combo_bt_next | 45 + 46 | BT next profile |
 

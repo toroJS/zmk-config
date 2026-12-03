@@ -145,6 +145,14 @@
             bindings = <&bt BT_CLR>;
         };
 
+        /* Wipe ALL BT profiles: press the 4 inner keys of row 3 together
+           ([ ! on left, | ] on right). Deliberately hard to hit by accident. */
+        combo_clear_all_bt {
+            timeout-ms = <80>;
+            key-positions = <30 31 32 33>;
+            bindings = <&bt BT_CLR_ALL>;
+        };
+
         combo_bt_prev {
             timeout-ms = <50>;
             key-positions = <43 44>;
